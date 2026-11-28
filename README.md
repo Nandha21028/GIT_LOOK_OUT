@@ -15,6 +15,7 @@
 [![Tests](https://img.shields.io/badge/Tests-165%20Unit%20%2B%2012%20Integration-3fb950?style=for-the-badge)](#-development)
 [![Repo Safety](https://img.shields.io/badge/Your%20Repo-Read--Only-22d3ee?style=for-the-badge&logo=shield&logoColor=white)](SECURITY.md)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-a855f7?style=for-the-badge)](CONTRIBUTING.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
 
 <p align="center">
   <b>One-click pre-commit conflict prediction for any Git repository in VS Code.</b><br/>
@@ -304,3 +305,9 @@ Modules under `src/analysis/`, `src/git/`, `src/ui/`, `src/config/settingsSchema
 ## 🤝 Contributing
 
 Contributions, bug reports, and feature ideas are welcome! Please read **[CONTRIBUTING.md](CONTRIBUTING.md)** for setup steps, architectural invariants, and pull request guidelines.
+
+---
+
+## 📄 License
+
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for full details.

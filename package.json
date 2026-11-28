@@ -4,7 +4,7 @@
   "description": "See conflicts before they happen. Predicts Git merge conflicts against a target branch by simulating the merge in an isolated workspace.",
   "version": "0.1.0",
   "publisher": "lookout",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "icon": "media/icon.png",
   "galleryBanner": {
