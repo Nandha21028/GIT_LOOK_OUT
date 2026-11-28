@@ -1,0 +1,63 @@
+!
+WARNING
+No conflicts predicted, but origin/main has 10 commit(s) you have not integrated
+The simulated merge of origin/main into your staged snapshot completed without conflicts.
+origin/main has 10 commit(s) that are not in your branch yet. A clean simulation does not mean your branch is up to date.
+Run check again
+Show log
+Current branch
+Staging
+Target branch
+origin/main
+at 97121283 · remote default branch
+Upstream
+origin/Staging
+0 ahead · 0 behind
+Fetch
+Succeeded
+origin: ok (1.1 s)
+Merge simulation
+No conflicts
+Staged snapshot (same as HEAD) · 426 ms
+Checked
+11/28/2026, 3:06:45 PM
+Point-in-time prediction
+Recommendations
+Merge or rebase origin/main into your branch to pick up the incoming commits.
+git merge origin/main
+Run Lookout again after making changes, and shortly before you merge or push.
+5 unstaged and 1 untracked file(s) were not checked because they are not part of your next commit. If they belong in it, stage them and run Lookout again.
+Conflict analysis
+0
+Git reported no conflicts.
+
+0 Changed on both sides, merged automatically — not conflicts
+Branch comparison
+10
+incoming from target
+4
+outgoing to target
+669e3291
+merge base
+Incoming commits
+9712128 Merge branch 'sql_staging' into 'main' — Adhitthan R, 11/27/2026, 5:57:53 PM
+9487c2e updted_fin_insert — KQICS\adhitthan.r, 11/27/2026, 5:57:05 PM
+8e31e48 Merge branch 'main' into 'sql_staging' — Adhitthan R, 11/27/2026, 5:53:42 PM
+863000d Merge branch 'sql_staging' into 'main' — Adhitthan R, 11/26/2026, 12:22:39 PM
+ec487a0 updatd_cb — KQICS\adhitthan.r, 11/26/2026, 12:20:35 PM
+2b7e69b Merge branch 'main' into 'sql_staging' — Adhitthan R, 11/25/2026, 6:20:19 PM
+d7ca02f Merge branch 'E0390_Mac_Modine_Backend' into 'main' — Surya M, 11/25/2026, 5:54:04 PM
+cade99c Add Production Time Gap API, plan-consistent shift plan, part numbers in customer totals — Surya M, 11/25/2026, 5:53:31 PM
+f5bccea Merge branch 'main' into 'sql_staging' — Adhitthan R, 11/25/2026, 9:46:24 AM
+fad4835 Merge branch 'main' into 'E0390_Mac_Modine_Backend' — Surya M, 11/25/2026, 9:20:06 AM
+Outgoing commits
+Change summary
+0 Staged — in your next commit; simulated
+5 Unstaged — not in your next commit; not simulated
+1 Untracked — not in your next commit; not simulated
+Details
+Notes
+
+Nothing is staged, so the simulated snapshot is the committed HEAD.
+5 unstaged and 1 untracked file(s) are not part of the proposed commit and were not simulated.
+Lookout simulates the merge in an isolated workspace and never merges, rebases, stages or commits for you. Results are a prediction for the moment of the check, not a guarantee: the target branch can change afterwards.

@@ -1,0 +1,15 @@
+.vscode/**
+scripts/**
+src/**
+test/**
+out/test/**
+**/*.map
+**/*.ts
+tsconfig.json
+.gitignore
+promt.txt
+Lookout_Project_Overview.md
+output.txt
+package-lock.json
+*.vsix
+media/icon.svg

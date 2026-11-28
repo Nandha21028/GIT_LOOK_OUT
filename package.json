@@ -1,0 +1,134 @@
+{
+  "name": "lookout",
+  "displayName": "Lookout",
+  "description": "See conflicts before they happen. Predicts Git merge conflicts against a target branch by simulating the merge in an isolated workspace.",
+  "version": "0.1.0",
+  "publisher": "lookout",
+  "license": "UNLICENSED",
+  "private": true,
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0d1433",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "merge",
+    "conflict",
+    "pre-commit",
+    "source control"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Lookout runs Git commands in the repository, and Git can execute programs configured by the repository. It is disabled in untrusted workspaces."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Lookout requires a local Git repository on disk."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "lookout.checkMergeSafety",
+        "title": "Lookout: Check Merge Safety",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "lookout.showReport",
+        "title": "Lookout: Show Last Report"
+      },
+      {
+        "command": "lookout.showLog",
+        "title": "Lookout: Show Log"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "lookout.checkMergeSafety",
+          "when": "scmProvider == git",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Lookout",
+      "properties": {
+        "lookout.targetBranch": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "order": 1,
+          "pattern": "^$|^(?!-)(?!/)(?!\\.)(?!@$)(?!.*\\.\\.)(?!.*@\\{)(?!.*//)(?!.*/\\.)(?!.*\\.lock(?:/|$))(?!.*[/.]$)[^\\s~^:?*\\[\\\\\\x00-\\x1f\\x7f]+$",
+          "patternErrorMessage": "Not a valid Git branch name. Use a name such as 'develop' or 'origin/develop' (no spaces, '..', '~', '^', ':', '?', '*', '[', '\\', or '@{').",
+          "markdownDescription": "Branch whose changes Lookout simulates merging into your current branch, for example `develop` or `origin/develop`. Leave empty to detect the repository's default branch automatically. Lookout never assumes that `main` or `master` exists; if no target can be determined, the result is **UNVERIFIED**."
+        },
+        "lookout.analysisMode": {
+          "type": "string",
+          "default": "staged",
+          "scope": "resource",
+          "order": 2,
+          "enum": [
+            "staged",
+            "workspace"
+          ],
+          "enumDescriptions": [
+            "Analyze the staged snapshot (the Git index): exactly what your next commit would contain. Unstaged and untracked changes are reported separately and are not treated as part of the commit.",
+            "Pending — not yet implemented. Analyze staged, unstaged and untracked changes together. Checks in this mode currently report UNVERIFIED."
+          ],
+          "markdownDescription": "Which local changes Lookout includes in the merge simulation."
+        },
+        "lookout.protectionMode": {
+          "type": "string",
+          "default": "advisory",
+          "scope": "resource",
+          "order": 3,
+          "enum": [
+            "advisory",
+            "protected",
+            "strict"
+          ],
+          "enumDescriptions": [
+            "Report findings only. Commits are never blocked.",
+            "Pending — not yet implemented. Require a recent successful check before committing through a supported workflow. Currently behaves like advisory.",
+            "Pending — not yet implemented. Block commits when conflicts are detected or verification cannot complete. Currently behaves like advisory."
+          ],
+          "markdownDescription": "How Lookout responds to its findings. Lookout never stages, commits, merges or rebases on your behalf in any mode."
+        },
+        "lookout.fetchBeforeCheck": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "order": 4,
+          "markdownDescription": "Run `git fetch` before each check so that the target branch reflects the latest remote state. When disabled, Lookout uses the remote-tracking branches already cached locally; the remote state is then unverified and the result is never reported as **SAFE**."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node scripts/run-tests.js",
+    "test:integration": "npm run compile && node scripts/run-integration-tests.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license --no-rewrite-relative-links"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "~1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.4.0"
+  }
+}

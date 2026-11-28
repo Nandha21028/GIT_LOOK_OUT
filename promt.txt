@@ -1,0 +1,428 @@
+# Project: Lookout — VS Code Extension
+
+Act as a senior VS Code extension architect and TypeScript engineer. Build a production-quality Visual Studio Code extension named **Lookout**.
+
+**Tagline:** See conflicts before they happen.
+
+## 1. Product vision
+
+Lookout is a Git merge-conflict prediction and pre-commit safety extension.
+
+It helps developers understand whether their current local changes are likely to conflict when integrated with a target branch.
+
+The developer should be able to open VS Code Source Control, click the Lookout check command, and receive a clear report about the current Git branch, incoming remote changes, staged changes, and potential merge conflicts.
+
+It must work with any Git-based project, including:
+- React / React Native
+- Flutter / Dart
+- Node.js
+- Python
+- Java
+- .NET
+- Other Git repositories
+
+Do not build functionality specific to any one programming language or framework.
+
+## 2. Important Git behavior
+
+Understand this before implementation:
+
+A normal Git commit does not itself create a merge conflict. Conflicts occur when divergent branch histories are integrated through merge or rebase.
+
+Lookout must predict the result of a future integration by safely simulating the merge against the selected target branch.
+
+Do not describe the prediction as a guarantee. Remote branches can change after a check.
+
+## 3. Technology stack
+
+Use:
+- TypeScript
+- VS Code Extension API
+- Node.js
+- Git CLI
+- VS Code Source Control integration
+- VS Code TreeView or Webview for detailed reports
+- VS Code Configuration API for settings
+
+Use minimal dependencies. Prefer built-in Node.js and VS Code APIs wherever practical.
+
+## 4. Initial project inspection
+
+Before writing code:
+
+1. Inspect the current workspace and its existing files.
+2. Determine whether this is an empty directory or an existing project.
+3. Check the installed Node.js, npm and VS Code extension development environment.
+4. Check whether Git is installed.
+5. Identify existing project conventions and preserve them where possible.
+6. Do not overwrite existing files without understanding their purpose.
+7. Explain the proposed folder structure and implementation plan.
+
+If the workspace is empty, initialize a standard VS Code TypeScript extension project.
+
+## 5. Source Control integration
+
+Add a Lookout command to the VS Code Source Control title toolbar.
+
+Use the VS Code menu contribution:
+
+`scm/title`
+
+Provide:
+- A check/shield-style icon.
+- Command title: Lookout: Check Merge Safety.
+- Command ID: `lookout.checkMergeSafety`.
+- Tooltip explaining that it checks potential merge conflicts.
+
+Important: VS Code's public API does not allow arbitrary insertion directly beside the built-in Commit button. Use the supported Source Control title toolbar.
+
+Also make the command accessible through the Command Palette.
+
+## 6. Main workflow
+
+When the developer clicks Lookout:
+
+1. Detect the active Git repository.
+2. Detect the current branch.
+3. Detect its upstream branch.
+4. Determine the configured target branch.
+5. Identify staged, unstaged and untracked changes separately.
+6. Fetch the latest remote information.
+7. Compare the current branch against the target branch.
+8. Identify incoming and outgoing commits.
+9. Safely simulate integrating the target branch into the current branch.
+10. Collect merge-conflict information.
+11. Display a detailed result with recommendations.
+
+Do not automatically merge, rebase, commit, stage, reset or modify the developer's actual working files.
+
+## 7. Change analysis
+
+Clearly distinguish these Git states:
+
+**Staged changes**
+- Changes included in the proposed next commit.
+- These are the default scope for commit-safety analysis.
+
+**Unstaged changes**
+- Modified files that are not staged.
+- Report separately.
+
+**Untracked files**
+- New files not tracked by Git.
+- Report separately.
+
+Never silently combine all three categories and claim they are part of the proposed commit.
+
+Design the architecture so a future full-workspace analysis mode can be added.
+
+## 8. Remote and branch analysis
+
+Detect:
+- Current branch
+- Upstream branch
+- Configured target branch
+- Ahead commits
+- Behind commits
+- Incoming target-branch commits
+- Fetch status
+
+Allow users to configure a target branch.
+
+Suggested default:
+1. Use an explicitly configured target branch if valid.
+2. Otherwise use an appropriate repository default branch when reliably detectable.
+3. If no target can be determined, show UNVERIFIED and explain why.
+
+Never assume `main` or `master` exists.
+
+Run fetch with clear progress and cancellation support.
+
+If fetching fails because of authentication, network, remote configuration or another error, report the failure. Never display SAFE when remote verification has failed.
+
+## 9. Isolated merge simulation
+
+This is the most important technical feature.
+
+Simulate integrating the target branch into the developer's current branch without modifying the original working directory.
+
+Investigate and implement an isolated Git simulation using a temporary Git worktree or another reliable isolated repository strategy.
+
+Requirements:
+- Preserve original staged changes.
+- Preserve original unstaged changes.
+- Preserve untracked files.
+- Do not change the original branch.
+- Do not change the original HEAD.
+- Do not create commits in the original repository.
+- Do not stage files in the original repository.
+- Do not overwrite original files.
+- Capture Git merge output and conflict paths.
+- Handle merge exits and errors correctly.
+- Support cleanup after success, failure and cancellation.
+- Avoid unsafe operations such as deleting directories outside the extension's own temporary workspace.
+
+Be especially careful about the distinction between the committed branch snapshot and the developer's staged changes.
+
+For the MVP, implement commit-safety analysis against the staged snapshot. If a safe and accurate staged-snapshot simulation cannot yet be implemented, explicitly report that limitation rather than pretending the simulation covers staged changes.
+
+Do not silently fall back to analyzing only committed HEAD while claiming staged changes were checked.
+
+## 10. Result states
+
+Implement four clear result states.
+
+### SAFE
+- Remote fetch succeeded.
+- Target branch was identified.
+- Merge simulation completed.
+- No merge conflicts were found.
+
+Explain that this is a point-in-time prediction.
+
+### WARNING
+- Remote check and simulation succeeded.
+- Incoming target-branch commits exist but have not been integrated.
+- Explain that the developer should merge or rebase the target branch and run Lookout again.
+
+A successful simulated merge does not automatically mean the developer's branch is up to date.
+
+### CONFLICT
+- The merge simulation identified actual Git conflicts.
+- Display the affected files.
+- Provide useful conflict-resolution guidance.
+
+### UNVERIFIED
+Use this state when:
+- No valid target branch exists.
+- Fetch fails.
+- Remote authentication fails.
+- Git commands fail.
+- Simulation cannot complete.
+- The analysis scope is unsupported or incomplete.
+
+Never convert an error into SAFE.
+
+Also distinguish between:
+- Actual merge conflicts.
+- Files modified on both branches that Git can merge automatically.
+
+A shared file is not automatically a conflict.
+
+## 11. Report UI
+
+Create a professional, modern report.
+
+The report should contain:
+
+**Summary**
+- Overall status
+- Current branch
+- Target branch
+- Last checked time
+- Fetch result
+
+**Branch comparison**
+- Incoming commits
+- Outgoing commits
+- Ahead/behind information
+
+**Change summary**
+- Staged files
+- Unstaged files
+- Untracked files
+
+**Conflict analysis**
+- Conflict count
+- File paths
+- Conflict type when available
+- Relevant Git error/output details
+
+**Recommendations**
+- Explain what the developer should do next.
+- Provide a button or command to rerun the check.
+
+Use clean visual hierarchy, readable status colors, compact cards and professional VS Code-native styling. Respect the active VS Code theme.
+
+Do not display fabricated analysis results or fake progress.
+
+## 12. Extension settings
+
+Create configuration options:
+
+- `lookout.targetBranch`
+- `lookout.analysisMode`
+- `lookout.protectionMode`
+- `lookout.fetchBeforeCheck`
+
+Suggested initial defaults:
+
+- Target branch: empty / automatic detection.
+- Analysis mode: staged.
+- Protection mode: advisory.
+- Fetch before check: true.
+
+Use proper VS Code settings descriptions and validation.
+
+## 13. Architecture
+
+Keep the implementation modular.
+
+Suggested structure:
+
+```text
+lookout/
+├── src/
+│   ├── extension.ts
+│   ├── commands/
+│   │   └── checkMergeSafety.ts
+│   ├── git/
+│   │   ├── gitClient.ts
+│   │   ├── repositoryDetector.ts
+│   │   ├── branchAnalyzer.ts
+│   │   ├── changeAnalyzer.ts
+│   │   ├── remoteAnalyzer.ts
+│   │   └── mergeSimulator.ts
+│   ├── analysis/
+│   │   ├── conflictAnalyzer.ts
+│   │   ├── resultClassifier.ts
+│   │   └── analysisTypes.ts
+│   ├── providers/
+│   │   └── lookoutViewProvider.ts
+│   ├── ui/
+│   │   └── report/
+│   └── utils/
+│       ├── logger.ts
+│       ├── cancellation.ts
+│       └── tempWorkspace.ts
+├── resources/
+│   └── icons/
+├── test/
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+You may improve this structure if there is a strong architectural reason.
+
+Keep Git execution, analysis, result classification and UI rendering separate.
+
+Use typed interfaces for Git results and analysis results.
+
+## 14. Logging and error handling
+
+Implement structured logging through a dedicated Lookout output channel.
+
+Log:
+- Repository path (avoid exposing unnecessary sensitive data in user-facing reports).
+- Current branch and target branch.
+- Git commands executed.
+- Fetch result.
+- Simulation start/end.
+- Conflict paths.
+- Errors and cleanup results.
+
+Never log credentials, authentication tokens or sensitive remote URLs containing embedded credentials.
+
+Use safe Git command argument handling. Avoid shell string concatenation and command injection.
+
+Handle:
+- No Git repository.
+- Detached HEAD.
+- No upstream.
+- No remote.
+- Uncommitted changes.
+- Fetch failure.
+- Merge conflict.
+- Cancellation.
+- Temporary worktree cleanup failure.
+
+## 15. Development phases
+
+Build incrementally.
+
+**Phase 1 — Extension foundation**
+- Initialize project.
+- Configure TypeScript.
+- Register Lookout commands.
+- Add Source Control toolbar contribution.
+- Detect Git repository and current branch.
+- Add configuration settings.
+
+**Phase 2 — Git analysis**
+- Detect target and upstream branches.
+- Analyze staged, unstaged and untracked changes.
+- Fetch remote.
+- Compare branch histories.
+
+**Phase 3 — Merge simulation**
+- Implement isolated simulation.
+- Capture conflict results.
+- Protect the original repository and working directory.
+- Add cancellation and cleanup.
+
+**Phase 4 — Report UI**
+- Implement SAFE, WARNING, CONFLICT and UNVERIFIED.
+- Show branch and change summaries.
+- Show affected files and recommendations.
+
+**Phase 5 — Testing**
+Test with temporary Git repositories covering:
+- Clean merge.
+- Genuine content conflict.
+- Same file changed on both branches but mergeable.
+- Incoming commits.
+- Outgoing commits.
+- Staged changes.
+- Unstaged changes.
+- Untracked files.
+- Renames and deletions.
+- Detached HEAD.
+- Missing target branch.
+- Fetch failure.
+- Cancellation and cleanup.
+
+## 16. Non-negotiable safety rules
+
+1. Never modify the developer's original working files during simulation.
+2. Never automatically merge or rebase.
+3. Never automatically stage or commit.
+4. Never show SAFE if fetch or simulation failed.
+5. Never claim unstaged or untracked changes are part of the proposed commit.
+6. Never claim staged changes were simulated unless they genuinely were.
+7. Always show the target branch and check time.
+8. Always clean up extension-owned temporary resources safely.
+9. Make limitations visible instead of hiding them.
+10. Treat results as a prediction, not a guarantee.
+
+## 17. How to work
+
+Do not generate the entire extension in one enormous code dump.
+
+Work phase by phase.
+
+Start with Phase 1.
+
+For each phase:
+1. Explain what you are going to create.
+2. Create the required files.
+3. Implement working code.
+4. Run TypeScript compilation.
+5. Run available tests.
+6. Fix errors before continuing.
+7. Explain what was completed.
+8. List exact commands to run the extension locally.
+
+Do not leave important functions as empty placeholders or return fake success values.
+
+If a feature is not implemented yet, clearly mark it as pending.
+
+## First task
+
+Start by inspecting the current IDE workspace.
+
+Then initialize the Lookout VS Code extension foundation, implement the Source Control toolbar command, register the Command Palette command, detect the active Git repository and current branch, and add the initial configuration settings.
+
+Do not start Phase 2 until Phase 1 compiles and works.
+
+**Final objective:** Build Lookout as a reliable, safe, professional VS Code extension that lets developers see potential merge conflicts before committing their work.
