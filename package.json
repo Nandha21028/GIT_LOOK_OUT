@@ -6,6 +6,14 @@
   "publisher": "lookout",
   "license": "MIT",
   "private": true,
+  "homepage": "https://github.com/Nandha21028/GIT_LOOK_OUT#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nandha21028/GIT_LOOK_OUT.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Nandha21028/GIT_LOOK_OUT/issues"
+  },
   "icon": "media/icon.png",
   "galleryBanner": {
     "color": "#0d1433",
@@ -126,7 +134,7 @@
     "pretest": "npm run compile",
     "test": "node scripts/run-tests.js",
     "test:integration": "npm run compile && node scripts/run-integration-tests.js",
-    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license --no-rewrite-relative-links"
+    "package": "vsce package --no-dependencies --skip-license --baseImagesUrl https://raw.githubusercontent.com/Nandha21028/GIT_LOOK_OUT/main --baseContentUrl https://github.com/Nandha21028/GIT_LOOK_OUT/blob/main"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="media/readme-banner.jpg" alt="Lookout — See Merge Conflicts Before They Happen" width="100%" />
+<img src="https://raw.githubusercontent.com/Nandha21028/GIT_LOOK_OUT/main/media/readme-banner.jpg" alt="Lookout — See Merge Conflicts Before They Happen" width="100%" />
 
 <br/><br/>
 
@@ -75,7 +75,7 @@ Lookout works with **any Git repository**, whatever the language or framework.
 ## 🎬 Quick Demo
 
 <div align="center">
-  <img src="media/demo.gif" alt="Lookout Pre-Commit Check Demo" width="90%" />
+  <img src="https://raw.githubusercontent.com/Nandha21028/GIT_LOOK_OUT/main/media/demo.gif" alt="Lookout Pre-Commit Check Demo" width="90%" />
 </div>
 
 ---
@@ -83,7 +83,7 @@ Lookout works with **any Git repository**, whatever the language or framework.
 ## 🏗️ How It Works
 
 <div align="center">
-  <img src="media/how-it-works.png" alt="Lookout Isolated Merge Simulation Architecture" width="95%" />
+  <img src="https://raw.githubusercontent.com/Nandha21028/GIT_LOOK_OUT/main/media/how-it-works.png" alt="Lookout Isolated Merge Simulation Architecture" width="95%" />
 </div>
 
 ```mermaid
@@ -124,7 +124,7 @@ Git itself refreshes two kinds of timestamps without changing content:
 ## 📊 Results
 
 <div align="center">
-  <img src="media/results.png" alt="Lookout Result States: SAFE, WARNING, CONFLICT, UNVERIFIED" width="95%" />
+  <img src="https://raw.githubusercontent.com/Nandha21028/GIT_LOOK_OUT/main/media/results.png" alt="Lookout Result States: SAFE, WARNING, CONFLICT, UNVERIFIED" width="95%" />
 </div>
 
 | Result | Meaning |
@@ -152,11 +152,11 @@ Lookout opens an interactive **Lookout Report** panel right inside VS Code so yo
   <tr>
     <td width="50%" align="center">
       <b>CONFLICT Report — Resolution Options & Guidance</b><br/><br/>
-      <img src="media/report-conflict.png" alt="Lookout Conflict Report View" width="100%" />
+      <img src="https://raw.githubusercontent.com/Nandha21028/GIT_LOOK_OUT/main/media/report-conflict.png" alt="Lookout Conflict Report View" width="100%" />
     </td>
     <td width="50%" align="center">
       <b>SAFE Report — Ready to Commit</b><br/><br/>
-      <img src="media/report-safe.png" alt="Lookout Safe Report View" width="100%" />
+      <img src="https://raw.githubusercontent.com/Nandha21028/GIT_LOOK_OUT/main/media/report-safe.png" alt="Lookout Safe Report View" width="100%" />
     </td>
   </tr>
 </table>
