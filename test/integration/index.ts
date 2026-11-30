@@ -84,7 +84,12 @@ test('the extension contributes the Source Control button and commands', () => {
   ]);
   const check = contributes.commands.find((c: { command: string }) => c.command === 'lookout.checkMergeSafety');
   assert.equal(check.title, 'Lookout: Check Merge Safety');
-  assert.equal(check.icon, '$(shield)');
+  assert.deepEqual(check.icon, {
+    light: 'media/check-merge-safety-light.svg',
+    dark: 'media/check-merge-safety-dark.svg',
+  });
+  assert.ok(fs.existsSync(path.join(extension.extensionPath, check.icon.light)), 'light icon exists');
+  assert.ok(fs.existsSync(path.join(extension.extensionPath, check.icon.dark)), 'dark icon exists');
 });
 
 test('commands are registered once the extension activates', async () => {

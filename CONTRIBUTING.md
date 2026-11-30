@@ -21,7 +21,7 @@ Thank you for your interest in contributing to **Lookout**! We are building a fa
    ```
 5. **Run the extension locally**:
    - Open the folder in VS Code and press **F5** (*Run Lookout Extension*) to launch an Extension Development Host window.
-   - Open any Git repository, stage changes, and click the **shield icon** in the Source Control title bar (or run **Lookout: Check Merge Safety**).
+   - Open any Git repository, stage changes, and click the **Lookout binoculars icon** in the Source Control title bar (or run **Lookout: Check Merge Safety**).
 
 ## Testing
 

@@ -42,7 +42,10 @@
       {
         "command": "lookout.checkMergeSafety",
         "title": "Lookout: Check Merge Safety",
-        "icon": "$(shield)"
+        "icon": {
+          "light": "media/check-merge-safety-light.svg",
+          "dark": "media/check-merge-safety-dark.svg"
+        }
       },
       {
         "command": "lookout.showReport",

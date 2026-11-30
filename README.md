@@ -173,7 +173,7 @@ Lookout opens an interactive **Lookout Report** panel right inside VS Code so yo
 2. **Stage your next commit**
    - Open any Git repository (Git **2.38+**) and stage the changes you plan to commit.
 3. **Run Lookout**
-   - Click the **shield icon** in the Source Control title bar, or open the Command Palette and run **`Lookout: Check Merge Safety`**.
+   - Click the **Lookout binoculars icon** in the Source Control title bar, or open the Command Palette and run **`Lookout: Check Merge Safety`**.
    - Inspect the **Lookout Report** and check the status bar anytime to reopen the latest result.
 
 > By default, Lookout detects your remote's default branch automatically. To target a specific branch, set `lookout.targetBranch` (for example `develop` or `origin/develop`).
@@ -184,7 +184,7 @@ Lookout opens an interactive **Lookout Report** panel right inside VS Code so yo
 
 | Entry Point | Action |
 |---|---|
-| **Source Control Title Bar** | Click the `$(shield)` icon on any Git repository |
+| **Source Control Title Bar** | Click the **Lookout** (binoculars) icon on any Git repository |
 | **Command Palette** | `Lookout: Check Merge Safety` |
 | **Reopen Last Report** | `Lookout: Show Last Report` or click the Lookout status bar item |
 | **Inspect Output Logs** | `Lookout: Show Log` (opens the *Lookout* output channel) |
